@@ -30,6 +30,22 @@ Direct visits and reduced-motion navigation use the normal page entry. Directory
 pages reveal their content automatically on a transition arrival and resume
 music on user interaction if autoplay is blocked.
 
+On touch devices, the outgoing transition pauses background music and starts
+thunder in the tap handler, without requiring the audio to be seekable first.
+If playback is unavailable, the link still navigates after the visual transition.
+Going back restores music that was playing before the strike.
+
+For mobile preview testing, use a server that supports byte ranges for MP3 and
+MP4 playback. From the repository root:
+
+```sh
+npm exec --yes --package=http-server@14.1.1 -- http-server . -a 192.168.1.222 -p 4000 -c-1 -d false --no-dotfiles
+```
+
+A request with `Range: bytes=0-1` to `/assets/audio/thunder.mp3` or
+`/scheleton.mp4` should return HTTP 206. Python's default static server
+does not support these range requests.
+
 All existing local HTML destinations of the lightning-enabled directories are
 wired, along with the homepage's five separately hosted destinations (Drop Zone,
 RadiObama, TubeDrop, Gather Round Trivia and RSVP). External partner links and

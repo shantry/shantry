@@ -3,7 +3,9 @@ const exitTitle = document.querySelector('.link-exit__title');
 const lightning = document.querySelector('.lightning');
 const canvas = lightning.querySelector('canvas');
 const thunder = document.getElementById('thunder');
+const music = document.getElementById('audio');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let resumeMusic = false;
 
 // Split each segment into uneven steps while keeping the endpoints fixed.
 function jaggedPath(start, end, depth, roughness) {
@@ -82,6 +84,13 @@ function delay(milliseconds) {
     return new Promise(resolve => setTimeout(resolve, milliseconds));
 }
 
+async function playThunder() {
+    await thunder.play();
+    if (!thunder.ended) {
+        await new Promise(resolve => thunder.addEventListener('ended', resolve, { once: true }));
+    }
+}
+
 function navigateWithStrike(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotion.matches) {
         return;
@@ -100,42 +109,46 @@ function navigateWithStrike(event) {
     const height = window.innerHeight;
     const soundDuration = Number.isFinite(thunder.duration) ? thunder.duration * 1000 : 3800;
     const transitionDuration = Math.max(2750, Math.ceil(soundDuration));
+    const destination = new URL(link.href);
 
     exitTitle.replaceChildren(...Array.from(link.childNodes, node => node.cloneNode(true)));
+    if (link.hasAttribute('data-arrival')) {
+        const label = exitTitle.cloneNode(true);
+        const note = label.querySelector('small');
+        const noteText = note?.textContent.trim();
+        note?.remove();
+        destination.hash = '__shantry_arrival=' + encodeURIComponent(JSON.stringify({
+            title: label.textContent.trim(),
+            note: noteText,
+            hash: destination.hash
+        }));
+    }
     const startScale = parseFloat(getComputedStyle(link).fontSize) /
         parseFloat(getComputedStyle(exitTitle).fontSize);
     exitTitle.style.setProperty('--exit-x', `${x - width / 2}px`);
     exitTitle.style.setProperty('--exit-y', `${y - height / 2}px`);
     exitTitle.style.setProperty('--exit-scale', startScale);
 
-    drawBolt(x, y);
     document.body.classList.add('is-navigating');
     home.inert = true;
 
-    thunder.currentTime = 0;
-    const thunderTail = thunder.play().then(() => new Promise(resolve => {
-        thunder.addEventListener('ended', resolve, { once: true });
-    }), () => {});
+    // Start thunder in the tap gesture. Don't seek a clip that may not have
+    // loaded metadata yet, or compete with the page's music for audio playback.
+    resumeMusic = !music.paused;
+    music.pause();
+    const thunderTail = playThunder().catch(() => {});
 
     // Give the thunder time to finish, without letting a stalled audio load block the link.
     Promise.race([
         Promise.all([delay(transitionDuration), thunderTail]),
         delay(transitionDuration + 1200)
     ]).then(() => {
-        const destination = new URL(link.href);
-        if (link.hasAttribute('data-arrival')) {
-            const label = exitTitle.cloneNode(true);
-            const note = label.querySelector('small');
-            const noteText = note?.textContent.trim();
-            note?.remove();
-            destination.hash = '__shantry_arrival=' + encodeURIComponent(JSON.stringify({
-                title: label.textContent.trim(),
-                note: noteText,
-                hash: destination.hash
-            }));
+        if (document.body.classList.contains('is-navigating')) {
+            window.location.href = destination.href;
         }
-        window.location.href = destination.href;
     });
+
+    drawBolt(x, y);
 
     if (typeof window.confetti === 'function') {
         window.confetti({
@@ -151,7 +164,12 @@ for (const link of home.querySelectorAll('.directory a')) {
     link.addEventListener('click', navigateWithStrike);
 }
 
-window.addEventListener('pageshow', () => {
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
     document.body.classList.remove('is-navigating');
     home.inert = false;
+    if (resumeMusic) {
+        resumeMusic = false;
+        music.play().catch(() => {});
+    }
 });

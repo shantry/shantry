@@ -19,6 +19,7 @@ if (window.shantryArriving) {
     video.play().catch(() => {});
     audio.play().catch(() => {
         const resumeAudio = () => {
+            if (document.body.classList.contains('is-navigating')) return;
             document.removeEventListener('click', resumeAudio);
             document.removeEventListener('keydown', resumeAudio);
             audio.play().catch(() => {});

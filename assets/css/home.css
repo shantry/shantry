@@ -32,6 +32,7 @@ body {
     color: var(--ink);
     font: 400 clamp(1.85rem, 6vw, 2.65rem)/1.25 'Satisfy', cursive;
     cursor: pointer;
+    touch-action: manipulation;
     transition: opacity 240ms ease, visibility 240ms;
 }
 
@@ -212,6 +213,7 @@ body {
     color: var(--ink);
     font: 400 clamp(1.52rem, 3.6vw, 1.85rem)/1.3 'Satisfy', cursive;
     text-decoration: none;
+    touch-action: manipulation;
     text-shadow: 0 1px 3px #000, 0 0 10px #000;
     transition: color 180ms ease, text-shadow 180ms ease;
 }
