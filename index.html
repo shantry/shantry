@@ -21,79 +21,74 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=DM+Sans:wght@400;600;700&family=Satisfy&display=swap" rel="stylesheet">
 
         <!-- Stylesheets -->
-        <link rel="stylesheet" href="/assets/css/patricks.css">
-        <link rel="stylesheet" href="/assets/css/mightDoSomethin.css">
-        <link rel="stylesheet" href="https://unpkg.com/movement.css/movement.css">
+        <link rel="stylesheet" href="/assets/css/home.css">
 
         <!-- Scripts -->
-        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+    <script src="/assets/scripts/linkArrival.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js" defer></script>
         <script src="/assets/scripts/lapDance.js" defer></script>
-        <script src="/assets/scripts/script.js" defer></script>
         <script src="/assets/scripts/mediaPlay.js" defer></script>
+        <script type="module" src="/assets/scripts/directoryPage.js"></script>
         <script src="/assets/scripts/privacyPopUp.js" defer></script>
     </head>
 
     <body>
-        <div id="fade-in-content">
-            <div class="leaves"></div>
+        <button type="button" class="entry-overlay">
+            <span class="entry-overlay__tap">tap to enter</span>
+            <span class="entry-overlay__click">click to enter</span>
+        </button>
 
-            <main>
-                <!-- Overlay Toggle -->
-                <!--<input type="checkbox" autocomplete="off" id="overlay-toggle">
-                <div class="overlay fullscreen">
-                    <label for="overlay-toggle" onclick="audioPlay();videoPlay()">
-                        <span class="no-hover" style="font-family: 'Satisfy', cursive; font-size: 0.8em;">Abandon Hope All Ye Who Enter Here</span>
-                        <span class="hover" style="font-family: 'Satisfy', cursive; font-size: 0.8em;">Abandon Hope All Ye Who Enter Here</span>
-                    </label>
-                </div>-->
-
-                <!-- Media Elements -->
-                <div id="audioVideo"><script src="../assets/scripts/codeFrag.js"></script><script>loadAudioVideo();</script></div>
-
-                <!-- Main Content -->
-                <section class="fullscreen text-content">
-                    <div id="center">
-                        <h1 style="font-family: derk; font-size: 2.5em; text-align: center; text-shadow: 0 0 0.40em #000;">
-                            <strong style="color: #ffff;">SHANTRY</strong> 
-                            <!--<strong style="color: #ffff;">COMPANY</strong>-->
-                        </h1>
-
-                        <h3 style="font-family: 'Satisfy', cursive; font-size: 2em; text-align: center; text-shadow: 0 0 0.40em #000;">
-                            <strong></strong>
-                        </h3>
-
-                        <!-- Navigation Links -->
-                        <nav class="socials">
-                            <!--<span>> <a href="/minc" class="autumn nav-link" onclick="handleLinkClick(event, '/minc')">minc</a></span>-->
-                            <span>> <a href="https://drop.shantry.com" class="autumn nav-link" onclick="handleLinkClick(event, 'https://drop.shantry.com')">drop</a></span>
-                            <span>> <a href="https://radio.shantry.com" class="autumn nav-link" onclick="handleLinkClick(event, 'https://radio.shantry.com')">radio</a></span>
-                            <span>> <a href="https://you.shantry.com" class="autumn nav-link" onclick="handleLinkClick(event, 'https://you.shantry.com')">you</a></span>
-                            <span>> <a href="https://trivia.shantry.com" class="autumn nav-link" onclick="handleLinkClick(event, 'https://trivia.shantry.com')">trivia</a></span>
-                            <span>> <a href="https://rsvp.shantry.com" class="autumn nav-link" onclick="handleLinkClick(event, 'https://rsvp.shantry.com')">rsvp (likely not needed to visit from here)</a></span>
-                            <span>> <a href="/calculator" class="autumn nav-link" onclick="handleLinkClick(event, '/calculator')">calculator</a></span>
-                            <span>> <a href="/calculator/temperature" class="autumn nav-link" onclick="handleLinkClick(event, '/calculator/temperature')">calculator (convert temperature)</a></span>
-                            <!--<span>> <a href="/creator" class="autumn nav-link" onclick="handleLinkClick(event, '/creator')">creator</a></span>-->
-                            <!--<span>> <a href="/social" class="autumn nav-link" onclick="handleLinkClick(event, '/social')">social media</a></span>-->
-                            <!--<span>> <a href="/terminal" class="autumn nav-link" onclick="handleLinkClick(event, '/terminal')">terminal</a></span>-->
-                            <!--<span>> <a href="/misleadingbrowser" class="autumn nav-link" onclick="handleLinkClick(event, '/misleadingbrowser')">misleading browser</a></span>-->
-                            <!--<span>> <a href="/projects" class="autumn nav-link" onclick="handleLinkClick(event, '/projects')">games/projects</a></span>-->
-                            <!--<span>> <a href="/partners" class="autumn nav-link" onclick="handleLinkClick(event, '/partners')">partner sites</a></span>-->
-
-                            <br>
-                            <!--<span style="font-size: 0.9em;">Join us on <a href="/discord/"  class="nav-link">Discord</a></span>-->
-                            <br><br><br>
-                            <span>> Press "a" for dance party</span>
-                            <br><br><br>
-                        </nav>
-                    </div>
-                </section>
-            </main>
+        <div id="audioVideo" class="site-background" aria-hidden="true">
+            <script src="/assets/scripts/codeFrag.js"></script>
+            <script>loadAudioVideo();</script>
         </div>
 
-        <!-- Privacy Modal 
+        <main class="home">
+            <h1 id="site-title" class="wordmark" tabindex="-1">SHANTRY</h1>
+
+            <div class="directory-reveal">
+                <div id="site-directory" class="directory-content">
+                    <nav class="directory" aria-label="Shantry sites">
+                        <ul role="list">
+                            <li>
+                                <a href="https://drop.shantry.com" data-arrival aria-describedby="info-drop">drop</a>
+                                <p id="info-drop" class="link-info" role="tooltip">Details about drop coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="https://radio.shantry.com" data-arrival aria-describedby="info-radio">radio</a>
+                                <p id="info-radio" class="link-info" role="tooltip">Details about radio coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="https://you.shantry.com" data-arrival aria-describedby="info-ytmp34">ytmp34</a>
+                                <p id="info-ytmp34" class="link-info" role="tooltip">Details about ytmp34 coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="https://trivia.shantry.com" data-arrival aria-describedby="info-trivia">trivia</a>
+                                <p id="info-trivia" class="link-info" role="tooltip">Details about trivia coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="https://rsvp.shantry.com" data-arrival aria-describedby="info-rsvp">rsvp <small>(likely not needed from here)</small></a>
+                                <p id="info-rsvp" class="link-info" role="tooltip">Details about rsvp coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/projects/" data-arrival aria-describedby="info-projects">games/projects</a>
+                                <p id="info-projects" class="link-info" role="tooltip">Details about games/projects coming soon.</p>
+                            </li>
+                        </ul>
+                    </nav>
+                    <p class="keyboard-hint">press <kbd>a</kbd> for dance party</p>
+                </div>
+            </div>
+        </main>
+
+        <div class="link-exit" aria-hidden="true"><p class="link-exit__title"></p></div>
+        <div class="lightning" aria-hidden="true"><canvas></canvas></div>
+        <audio id="thunder" src="/assets/audio/thunder.mp3" preload="auto"></audio>
+
+        <!--Privacy Modal-->
         <div id="privacy-modal" class="modal">
             <div class="modal-content">
                 <h2>Terms and Conditions</h2>
@@ -101,44 +96,6 @@
                 <button id="read-privacy">Read Terms and Conditions</button>
                 <button id="accept-privacy">Accept Our Terms</button>
             </div>
-        </div>-->
-
-        <style>
-            .nav-link {
-                text-shadow: 0 0 0.40em #000;
-                text-decoration: none;
-                font-family: 'Satisfy', cursive;
-                font-size: 1.6em;
-                color: #cd32be;
-            }
-
-            .leaves {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                pointer-events: none;
-                background: url('/assets/images/st-patricks-leaf.png');
-            }
-        </style>
-
-        <script>
-            function handleLinkClick(event, url) {
-                event.preventDefault();
-                launchConfetti();
-                setTimeout(() => {
-                    window.location.href = url;
-                }, 2000);
-            }
-
-            function launchConfetti() {
-                confetti({
-                    particleCount: 10000,
-                    spread: 1000,
-                    origin: { y: -0.4 }
-                });
-            }
-        </script>
+        </div>
     </body>
 </html>

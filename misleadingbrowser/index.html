@@ -1,149 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-<h1 class="title"></h1>
-<p class="title"></p>
-<head>
-        <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <head>
         <meta charset="utf-8">
-   
-  <!--<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Misleading Browser</title>
+        <meta name="theme-color" content="#2f3136">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7889274675421063" crossorigin="anonymous"></script>
 
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=DM+Sans:wght@400;600;700&family=Satisfy&display=swap" rel="stylesheet">
 
-        
-<!--I still cant believe how replit just commited genocide on these sites back then, its a horrible event. 🤕-->
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="/assets/css/home.css">
 
-
-<!-- Primary Meta Tags -->
-<title>Misleading Browser</title>
-
-<!-- Open Graph / Facebook -->
-  <!--<script>
-   Swal.fire({
-  title: 'Status',
-  text: 'Most editions of Misleading Browser have recently been shut down by Replit due to Terms of Service violations. They have been removed from this list. However, with recent advancements moving Shantry Hub to a new, local host, there are plans to get working browsers back online.',
-  imageUrl: 'https://media.tenor.com/c_YU3p6py2AAAAAM/meme-crying.gif',
-  imageWidth: 400,
-  imageHeight: 200,
-  imageAlt: 'Custom image',
-})
-  </script>-->
-  <style>
-.banner {
-  position: fixed;
-  top: -50px;
-  left: 0;
-  width: 100%;
-  height: 50px;
-  background-color: #333;
-  color: #fff;
-  text-align: center;
-  animation: dropIn 0.5s ease-in-out forwards;
-  line-height: 17px; /* Add this property to center the text vertically */
-}
-
-.message {
-  display: inline-block;
-  margin: 0;
-  font-size: 20px;
-}
-
-@keyframes dropIn {
-  0% {
-    top: -50px;
-  }
-  100% {
-    top: 0;
-  }
-}
-
-</style>
-
-<!-- Twitter -->
-
-
-	
-	        <meta name="theme-color" content="#2f3136">
-	        <link rel="stylesheet" href="../assets/css/main.css">
+        <!-- Scripts -->
+    <script src="/assets/scripts/linkArrival.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js" defer></script>
+        <script src="/assets/scripts/lapDance.js" defer></script>
+        <script src="/assets/scripts/mediaPlay.js" defer></script>
+        <script type="module" src="/assets/scripts/directoryPage.js"></script>
     </head>
- 
 
-    <body onload="audioPlay();videoPlay()">
-        <main>
-            <script>
-                function audioPlay() {
-                    var audio = document.getElementById("audio");
-                    audio.volume = .11;
-                    audio.play()
-                }
-                function videoPlay() {
-                    var video = document.getElementById("video");
-                    video.play()
-                  
-                }
-            </script>
-            <input type="checkbox" autocomplete="off" id="overlay-toggle">
-            
-            <div id="audioVideo"><script src="../assets/scripts/codeFrag.js"></script><script>loadAudioVideo();</script></div>
-            <section class="fullscreen text-content">
+    <body>
+        <button type="button" class="entry-overlay">
+            <span class="entry-overlay__tap">tap to enter</span>
+            <span class="entry-overlay__click">click to enter</span>
+        </button>
+
+        <div id="audioVideo" class="site-background" aria-hidden="true">
+            <script src="/assets/scripts/codeFrag.js"></script>
+            <script>loadAudioVideo();</script>
+        </div>
+
+        <main class="home">
+            <h1 id="site-title" class="wordmark wordmark--wide" tabindex="-1">MISLEADING BROWSER</h1>
+
+            <div class="directory-reveal">
+                <div id="site-directory" class="directory-content">
+                    <nav class="directory" aria-label="Misleading Browser editions">
+                        <ul role="list">
+                            <li>
+                                <a href="https://cb2.shantry.com" aria-describedby="info-link-1">CB2</a>
+                                <p id="info-link-1" class="link-info" role="tooltip">Details about CB2 coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/misleadingbrowser/alt/" data-arrival aria-describedby="info-link-2">Misleading Browser Carcas Edition</a>
+                                <p id="info-link-2" class="link-info" role="tooltip">Details about Misleading Browser Carcas Edition coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/misleadingbrowser/alt/simple/" data-arrival aria-describedby="info-link-3">Misleading Browser Lite</a>
+                                <p id="info-link-3" class="link-info" role="tooltip">Details about Misleading Browser Lite coming soon.</p>
+                            </li>
+                            <li>
+                                <a href=".." data-arrival aria-describedby="info-link-4">HOME</a>
+                                <p id="info-link-4" class="link-info" role="tooltip">Details about HOME coming soon.</p>
+                            </li>
+                        </ul>
+                    </nav>
+                    <p class="keyboard-hint">press <kbd>a</kbd> for dance party</p>
+                </div>
             </div>
-            <div id="center">
-              <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7889274675421063"
-     crossorigin="anonymous"></script>
-                <h1 style="font-family: derk; text-shadow: 0 0 0.40em #fff;">MISLEADING BROWSER</h1>
-              <h5>by shantry</h5>
-                <div class="socials">
-                    <span>
-                        >
-                <a href="https://cb2.shantry.com" style="text-decoration:none; font-family: derk; font-size: 1em;">CB2</a>
-                    </span>
-                  <br>
-                  <br>
-                  <span>
-                        >
-                <a href="/misleadingbrowser/alt/" style="text-decoration:none; font-family: derk; font-size: 1em;">Misleading Browser Carcas Edition</a>
-                    </span>
-                  <br>
-                  <br>
-                  <span>
-                        >
-                <a href="/misleadingbrowser/alt/simple/" style="text-decoration:none; font-family: derk; font-size: 1em;">Misleading Browser Lite</a>
-                    </span>
-                  <br>
-                  <br>
-                    <!--<span>
-                        >
-                 <a href="https://mb2.powerfulpie.repl.co" class="drugs" style="text-decoration:none; font-family: derk; font-size: 1em;">mb2</a>
-                    </span>
-                  <br>
-                  <br>
-                    <span>
-                        >
-                 <a href="https://mb3.powerfulpie.repl.co" class="drugs" style="text-decoration:none; font-family: derk; font-size: 1em;">mb3</a>
-                    </span>
-                  <br>
-                  <br>
-                    <span>
-                        >
-                 <a href="https://mb4.powerfulpie.repl.co" class="drugs" style="text-decoration:none; font-family: derk; font-size: 1em;">mb4</a>
-                    </span>
-                  <br>
-                  <br>
-                    <span>
-                        >
-                 <a href="https://mb5.powerfulpie.repl.co" class="drugs" style="text-decoration:none; font-family: derk; font-size: 1em;">mb5</a>
-                    </span>
-                  <br>
-                  <br>
-                  <span>
-                        >
-                 <a href="#" class="drugs" style="text-decoration:none; font-family: derk; font-size: 1em;"><strike>mb6</strike> (coming later)</a>
-                    </span>-->
-                  <BR>
-                  <br>
-                  <br>
-                  <br>
-                  <h5 class="footer"><a href=".."> HOME</a></h5>
         </main>
-    
-</body>
+
+        <div class="link-exit" aria-hidden="true"><p class="link-exit__title"></p></div>
+        <div class="lightning" aria-hidden="true"><canvas></canvas></div>
+        <audio id="thunder" src="/assets/audio/thunder.mp3" preload="auto"></audio>
+
+    </body>
 </html>

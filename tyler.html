@@ -3,13 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        <!-- Primary Meta Tags -->
         <title>Shantry Company</title>
         <meta name="title" content="Shantry Company - Valentine's Day Edition">
         <meta name="description" content="Shantry Hub is your go-to place for all things Shantry Co. Here, you'll find a delightful range of products designed to make your Valentine's Day special and memorable.">
-        
-        <!-- Social Media Meta Tags -->
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://shantry.com/">
         <meta property="og:title" content="Shantry Company - Valentine's Day Edition">
@@ -21,79 +17,91 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=DM+Sans:wght@400;600;700&family=Satisfy&display=swap" rel="stylesheet">
 
         <!-- Stylesheets -->
-        <link rel="stylesheet" href="assets/css/main.css">
-        <link rel="stylesheet" href="/assets/css/mightDoSomethin.css">
-        <link rel="stylesheet" href="https://unpkg.com/movement.css/movement.css">
+        <link rel="stylesheet" href="/assets/css/home.css">
 
         <!-- Scripts -->
-        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+    <script src="/assets/scripts/linkArrival.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js" defer></script>
         <script src="/assets/scripts/lapDance.js" defer></script>
-        <script src="/assets/scripts/script.js" defer></script>
         <script src="/assets/scripts/mediaPlay.js" defer></script>
+        <script type="module" src="/assets/scripts/directoryPage.js"></script>
         <script src="/assets/scripts/privacyPopUp.js" defer></script>
     </head>
 
     <body>
-        <div id="fade-in-content">
-            <div class="leaves"></div>
+        <button type="button" class="entry-overlay">
+            <span class="entry-overlay__tap">tap to enter</span>
+            <span class="entry-overlay__click">click to enter</span>
+        </button>
 
-            <main>
-                <!-- Overlay Toggle -->
-                <input type="checkbox" autocomplete="off" id="overlay-toggle">
-                <div class="overlay fullscreen">
-                    <label for="overlay-toggle" onclick="audioPlay();">
-                        <span class="no-hover" style="font-family: 'Satisfy', cursive; font-size: 0.8em;">praise tyler and tap to enter</span>
-                        <span class="hover" style="font-family: 'Satisfy', cursive; font-size: 0.8em;">praise tyler and click to enter</span>
-                    </label>
-                </div>
-
-                <!-- Media Elements -->
-                <audio id="audio" muted loop preload="auto">
-                    <source src="assets/audio/audio.mp3" type="audio/mp3">
-                </audio>
-
-                <video id="video" class="fullscreen bg-video"  loop playsinline autoplay preload="auto">
-                    <source src="/assets/images/tyler.mp4" type="video/mp4">
-                </video>
-
-                <!-- Main Content -->
-                <section class="fullscreen text-content">
-                    <div id="center">
-                        <h1 style="font-family: 'Satisfy', cursive; font-size: 2.5em; text-align: center; text-shadow: 0 0 0.40em #fff;">
-                            <strong style="color: greenyellow;">SHANTRY</strong> 
-                            <strong style="color: blanchedalmond;">COMPANY</strong>
-                        </h1>
-
-                        <h3 style="font-family: 'Satisfy', cursive; font-size: 2em; text-align: center; text-shadow: 0 0 0.40em #000;">
-                            <strong>Tyler Norman Edition</strong>
-                        </h3>
-
-                        <!-- Navigation Links -->
-                        <nav class="socials">
-                            <span>> <a href="/minc" class="autumn nav-link" onclick="handleLinkClick(event, '/minc')">minc</a></span>
-                            <span>> <a href="/projects/slides/" class="autumn nav-link" onclick="handleLinkClick(event, '/projects/slides/')">slides</a></span>
-                            <span>> <a href="/calculator" class="autumn nav-link" onclick="handleLinkClick(event, '/calculator')">calculator</a></span>
-                            <span>> <a href="/calculator/temperature" class="autumn nav-link" onclick="handleLinkClick(event, '/calculator/temperature')">calculator (convert temperature)</a></span>
-                            <span>> <a href="/creator" class="autumn nav-link" onclick="handleLinkClick(event, '/creator')">creator</a></span>
-                            <span>> <a href="/social" class="autumn nav-link" onclick="handleLinkClick(event, '/social')">social media</a></span>
-                            <span>> <a href="/terminal" class="autumn nav-link" onclick="handleLinkClick(event, '/terminal')">terminal</a></span>
-                            <span>> <a href="/misleadingbrowser" class="autumn nav-link" onclick="handleLinkClick(event, '/misleadingbrowser')">misleading browser</a></span>
-                            <span>> <a href="/projects" class="autumn nav-link" onclick="handleLinkClick(event, '/projects')">games/projects</a></span>
-                            <span>> <a href="/partners" class="autumn nav-link" onclick="handleLinkClick(event, '/partners')">partner sites</a></span>
-
-                            <br><br><br>
-                            <span>> Press "a" for tyler norman autograph</span>
-                            <br><br><br>
-                        </nav>
-                    </div>
-                </section>
-            </main>
+        <div class="site-background" aria-hidden="true">
+            <audio id="audio" src="/assets/audio/audio.mp3" loop muted preload="auto"></audio>
+            <video id="video" src="/assets/images/tyler.mp4" loop playsinline autoplay preload="auto"></video>
         </div>
 
-        <!-- Privacy Modal -->
+        <main class="home">
+            <h1 id="site-title" class="wordmark wordmark--wide" tabindex="-1">SHANTRY COMPANY</h1>
+
+            <div class="directory-reveal">
+                <div id="site-directory" class="directory-content">
+                    <p class="directory-subtitle">Tyler Norman Edition</p>
+                    <nav class="directory" aria-label="Shantry sites">
+                        <ul role="list">
+                            <li>
+                                <a href="/minc" data-arrival aria-describedby="info-link-1">minc</a>
+                                <p id="info-link-1" class="link-info" role="tooltip">Details about minc coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/projects/slides/" data-arrival aria-describedby="info-link-2">slides</a>
+                                <p id="info-link-2" class="link-info" role="tooltip">Details about slides coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/calculator" data-arrival aria-describedby="info-link-3">calculator</a>
+                                <p id="info-link-3" class="link-info" role="tooltip">Details about calculator coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/calculator/temperature" data-arrival aria-describedby="info-link-4">calculator <small>(convert temperature)</small></a>
+                                <p id="info-link-4" class="link-info" role="tooltip">Details about calculator (convert temperature) coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/creator" aria-describedby="info-link-5">creator</a>
+                                <p id="info-link-5" class="link-info" role="tooltip">Details about creator coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/social" aria-describedby="info-link-6">social media</a>
+                                <p id="info-link-6" class="link-info" role="tooltip">Details about social media coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/terminal" data-arrival aria-describedby="info-link-7">terminal</a>
+                                <p id="info-link-7" class="link-info" role="tooltip">Details about terminal coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/misleadingbrowser" data-arrival aria-describedby="info-link-8">misleading browser</a>
+                                <p id="info-link-8" class="link-info" role="tooltip">Details about misleading browser coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/projects" data-arrival aria-describedby="info-link-9">games/projects</a>
+                                <p id="info-link-9" class="link-info" role="tooltip">Details about games/projects coming soon.</p>
+                            </li>
+                            <li>
+                                <a href="/partners" data-arrival aria-describedby="info-link-10">partner sites</a>
+                                <p id="info-link-10" class="link-info" role="tooltip">Details about partner sites coming soon.</p>
+                            </li>
+                        </ul>
+                    </nav>
+                    <p class="keyboard-hint">press <kbd>a</kbd> for tyler norman autograph</p>
+                </div>
+            </div>
+        </main>
+
+        <div class="link-exit" aria-hidden="true"><p class="link-exit__title"></p></div>
+        <div class="lightning" aria-hidden="true"><canvas></canvas></div>
+        <audio id="thunder" src="/assets/audio/thunder.mp3" preload="auto"></audio>
+
+        <!--Privacy Modal-->
         <div id="privacy-modal" class="modal">
             <div class="modal-content">
                 <h2>Terms and Conditions</h2>
@@ -102,43 +110,5 @@
                 <button id="accept-privacy">Accept Our Terms</button>
             </div>
         </div>
-
-        <style>
-            .nav-link {
-                text-shadow: 0 0 0.40em #000;
-                text-decoration: none;
-                font-family: 'Satisfy', cursive;
-                font-size: 1.6em;
-                color: brown;
-            }
-
-            .leaves {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                pointer-events: none;
-                background: url('/assets/images/valentines-leaf.png');
-            }
-        </style>
-
-        <script>
-            function handleLinkClick(event, url) {
-                event.preventDefault();
-                launchConfetti();
-                setTimeout(() => {
-                    window.location.href = url;
-                }, 2000);
-            }
-
-            function launchConfetti() {
-                confetti({
-                    particleCount: 10000,
-                    spread: 1000,
-                    origin: { y: -0.4 }
-                });
-            }
-        </script>
     </body>
 </html>

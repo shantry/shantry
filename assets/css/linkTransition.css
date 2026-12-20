@@ -1,0 +1,47 @@
+/* Shared final frame of the lightning exit and the next page's arrival. */
+.link-exit__title,
+.shantry-arrival__title {
+    all: initial;
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    color: #f5efe2;
+    font: 400 clamp(32px, 9vw, 100px)/1.08 'Satisfy', cursive;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.link-exit__title small,
+.shantry-arrival__title small {
+    all: initial;
+    display: block;
+    margin-top: .35em;
+    font: 400 .32em/1.3 'DM Sans', system-ui, sans-serif;
+    color: inherit;
+    text-align: inherit;
+}
+
+.shantry-arrival {
+    all: initial;
+    position: fixed;
+    z-index: 2147483647;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 16px;
+    background: #000;
+    opacity: 1;
+    transition: opacity 850ms ease;
+}
+
+.shantry-arrival.is-fading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shantry-arrival {
+        display: none;
+    }
+}
