@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html data-theme="dark">
 <head>
   <meta charset="UTF-8">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&amp;family=DM+Sans:wght@400&amp;display=swap">
@@ -70,6 +70,13 @@
       font-size: 18px;
     }
   </style>
+    <link rel="stylesheet" href="/assets/css/themeSelector.css">
+    <script src="/assets/scripts/themeSelector.js"></script>
+    <style>
+        html[data-theme="dark"] .container { background-color: var(--theme-surface); }
+        html[data-theme="dark"] h1 { color: var(--theme-link); }
+        html[data-theme="dark"] input { border-color: var(--theme-border); }
+    </style>
 </head>
 <body>
   <div class="container">

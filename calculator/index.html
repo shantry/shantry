@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html data-theme="dark">
   <head>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&amp;family=DM+Sans:wght@400&amp;display=swap">
     <link rel="stylesheet" href="/assets/css/linkTransition.css">
@@ -65,7 +65,14 @@
     </style>
     <title>Misleading Calculator</title>
     <link href="https://moderncss.goodvessel92551.repl.co/style.css" rel="stylesheet" type="text/css" />  
-  </head>
+      <link rel="stylesheet" href="/assets/css/themeSelector.css">
+    <script src="/assets/scripts/themeSelector.js"></script>
+    <style>
+        html[data-theme="dark"] .container { background-color: var(--theme-surface); }
+        html[data-theme="dark"] #result { color: var(--theme-text); }
+        html[data-theme="dark"] input, select { border-color: var(--theme-border); }
+    </style>
+</head>
   <body>
     <div class="container">
       <h1 class="rainbow_text_animated">Misleading Calculator</h1>

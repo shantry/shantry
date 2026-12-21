@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,6 +57,13 @@
             margin-top: 20px;
             font-size: 0.9em;
         }
+    </style>
+    <link rel="stylesheet" href="/assets/css/themeSelector.css">
+    <script src="/assets/scripts/themeSelector.js"></script>
+    <style>
+        html[data-theme="dark"] .container { background: var(--theme-surface); }
+        html[data-theme="dark"] input[type="url"] { border-color: var(--theme-border); }
+        html[data-theme="dark"] #message, #warning { color: #ff9696; }
     </style>
 </head>
 <body>

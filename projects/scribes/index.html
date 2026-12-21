@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="/assets/css/linkTransition.css">
     <script src="/assets/scripts/linkArrival.js"></script>
     <title>Shantry Scribes</title>
+    <script>
+        try {
+            if (localStorage.getItem('shantry-theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+            }
+        } catch {}
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
         :root {
@@ -147,7 +154,9 @@
         }
         
         /* Dark Mode Theme */
-        body.dark-mode {
+        html[data-theme="dark"] body {
+            color-scheme: dark;
+            color: #e0e0e0;
             --primary-color: #4a8bf5;
             --primary-hover-color: #3a75d1;
             --border-color: #444;
@@ -157,7 +166,7 @@
             --ribbon-bg-color: #333333;
             --button-hover-bg: #555;
         }
-        body.dark-mode .ribbon-group .group-title { color: #aaa; }
+        html[data-theme="dark"] body .ribbon-group .group-title { color: #aaa; }
     </style>
 </head>
 <body>
@@ -326,7 +335,11 @@
         }
 
         function applyTheme(themeClass) {
-            document.body.className = themeClass;
+            const theme = themeClass === 'light-mode' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = theme;
+            try {
+                localStorage.setItem('shantry-theme', theme);
+            } catch {}
         }
 
         function updateWordCount() {

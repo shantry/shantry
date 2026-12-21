@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,6 +43,13 @@
     font-weight: bold;
   }
 </style>
+    <link rel="stylesheet" href="/assets/css/themeSelector.css">
+    <script src="/assets/scripts/themeSelector.js"></script>
+    <style>
+        html[data-theme="dark"] body { background: var(--theme-bg); }
+        html[data-theme="dark"] #trackList button { background: var(--theme-surface); color: var(--theme-text); }
+        html[data-theme="dark"] #trackList button:hover { background: #374150; }
+    </style>
 </head>
 <body>
 

@@ -1,7 +1,7 @@
 # Navigation transitions
 
-The directory titles and navigation links share Cinzel through
-`assets/css/home.css`, with titles at weight 800 and links at weight 400. The
+The directory titles use Cinzel at weight 800, and navigation links use
+Dancing Script at weight 600 through `assets/css/home.css`. The
 shared wordmark style adds gold scroll flourishes to each directory title.
 
 On touch devices, the entry overlay is removed immediately after tapping.
@@ -68,3 +68,22 @@ For the separately hosted apps, the shared assets are mirrored at
 Zone's existing `/static/shantry-transition/` route. See the Obaffle root README
 for the mirror update procedure and the public entry points. This allows the
 radio, downloader and trivia services to serve updated pages without a restart.
+
+## Deploying from the home server
+
+The server checkout uses GitHub CLI as its HTTPS credential helper in the local
+Git configuration. Run `gh auth login --hostname github.com --git-protocol https --web`
+on the server and approve the device sign-in using a GitHub account with write
+access. Check the connection with `git push --dry-run origin main`. Future
+publishing pushes use `git push origin main`. Confirm the Pages workflow and the
+served files on `shantry.com` after pushing.
+
+### Dark and light themes
+
+Standalone projects with a theme selector load `/assets/css/themeSelector.css`
+and `/assets/scripts/themeSelector.js` in the document head and set
+`data-theme="dark"` on the HTML element. The selector defaults to dark and
+remembers the visitor's choice in the shared `shantry-theme` local storage key.
+Add page-specific dark colors for custom surfaces and controls with
+`html[data-theme="dark"]` selectors. Scribes uses its existing ribbon controls
+with the same preference.

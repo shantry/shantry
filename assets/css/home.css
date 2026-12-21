@@ -127,12 +127,13 @@ body {
     font-size: clamp(1.85rem, 7vw, 5.75rem);
 }
 
-.wordmark__company {
+.wordmark--homepage {
+    padding-inline-start: 0;
+}
+
+.wordmark__text {
     display: block;
-    margin-top: .24em;
-    padding-inline-start: .38em;
-    font-size: .32em;
-    letter-spacing: .38em;
+    padding-inline-start: .12em;
 }
 
 .wordmark::before,
@@ -153,6 +154,10 @@ body {
 
 .wordmark::after {
     margin-top: .18em;
+}
+
+.wordmark--homepage::after {
+    margin-top: .14em;
 }
 
 .directory-subtitle {
@@ -245,7 +250,7 @@ body {
     padding: .18rem .35rem .18rem 1.4rem;
     border-radius: .2rem;
     color: var(--ink);
-    font: 400 clamp(1.52rem, 3.6vw, 1.85rem)/1.3 'Cinzel', Georgia, serif;
+    font: 600 clamp(1.7rem, 4vw, 2.1rem)/1.3 'Dancing Script', cursive;
     text-decoration: none;
     touch-action: manipulation;
     text-shadow: 0 1px 3px #000, 0 0 10px #000;

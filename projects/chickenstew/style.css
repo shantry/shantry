@@ -85,22 +85,22 @@ body {
     margin-right: 10px;
 }
 
-.dark-mode {
+html[data-theme="dark"] body {
     background-color: #121212;
     color: #f0f0f0;
 }
 
-.dark-mode .dictionary {
+html[data-theme="dark"] .dictionary {
     background-color: rgba(30, 30, 30, 0.8);
     box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
 }
 
-.light-mode {
+html[data-theme="light"] body {
     background-color: #f0f0f0;
     color: #121212;
 }
 
-.light-mode .dictionary {
+html[data-theme="light"] .dictionary {
     background-color: rgba(255, 255, 255, 0.8);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
@@ -109,3 +109,5 @@ body {
 .sun, .moon {
     font-size: 24px;
 }
+html[data-theme="light"] .sentence { color: #444; }
+html[data-theme="light"] .term { color: #222 !important; }
