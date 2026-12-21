@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 48" fill="none">
+  <defs>
+    <g id="scroll" stroke="#d5b57f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M151 28C133 28 123 10 104 10C85 10 83 32 99 32C111 32 111 18 101 19C96 19 94 24 98 26" stroke-width="1.8"/>
+      <path d="M145 32C122 41 105 38 88 23C67 4 47 13 48 24C49 33 64 34 66 24C67 17 57 16 55 22" stroke-width="1.5"/>
+      <path d="M88 23C63 40 33 36 7 27M83 17C70 8 56 6 44 12M44 33C29 30 22 22 10 22" stroke-width="1.1"/>
+      <path d="M123 34Q112 44 98 42Q109 35 123 34M80 10Q69 1 58 5Q68 11 80 10M37 31Q24 40 15 36Q25 33 37 31" fill="#d5b57f" stroke="none"/>
+    </g>
+  </defs>
+  <use href="#scroll"/>
+  <use href="#scroll" transform="translate(320 0) scale(-1 1)"/>
+  <path d="M160 5Q150 15 160 23Q170 15 160 5ZM160 23Q143 15 145 28Q154 34 160 23ZM160 23Q177 15 175 28Q166 34 160 23ZM160 26L165 35L160 44L155 35Z" fill="#d5b57f"/>
+</svg>

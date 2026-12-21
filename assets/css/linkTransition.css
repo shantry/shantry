@@ -6,7 +6,7 @@
     max-width: 100%;
     margin: 0;
     color: #f5efe2;
-    font: 400 clamp(32px, 9vw, 100px)/1.08 'Satisfy', cursive;
+    font: 400 clamp(32px, 9vw, 100px)/1.08 'Cinzel', Georgia, serif;
     overflow-wrap: anywhere;
     text-align: center;
 }

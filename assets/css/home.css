@@ -121,6 +121,34 @@ body {
     font-size: clamp(1.85rem, 7vw, 5.75rem);
 }
 
+.wordmark__company {
+    display: block;
+    margin-top: .24em;
+    padding-inline-start: .38em;
+    font-size: .32em;
+    letter-spacing: .38em;
+}
+
+.wordmark::before,
+.wordmark::after {
+    display: block;
+    width: min(86%, 20rem);
+    aspect-ratio: 320 / 48;
+    margin-inline: auto;
+    background: url("../images/wordmark-ornament.svg") center / contain no-repeat;
+    filter: drop-shadow(0 1px 3px #0008);
+    content: '';
+}
+
+.wordmark::before {
+    margin-bottom: .14em;
+    transform: rotate(180deg);
+}
+
+.wordmark::after {
+    margin-top: .18em;
+}
+
 .directory-subtitle {
     margin: .85rem 0 0;
     color: var(--muted);
@@ -211,7 +239,7 @@ body {
     padding: .18rem .35rem .18rem 1.4rem;
     border-radius: .2rem;
     color: var(--ink);
-    font: 400 clamp(1.52rem, 3.6vw, 1.85rem)/1.3 'Satisfy', cursive;
+    font: 400 clamp(1.52rem, 3.6vw, 1.85rem)/1.3 'Cinzel', Georgia, serif;
     text-decoration: none;
     touch-action: manipulation;
     text-shadow: 0 1px 3px #000, 0 0 10px #000;

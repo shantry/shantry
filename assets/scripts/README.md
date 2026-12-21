@@ -1,7 +1,14 @@
 # Navigation transitions
 
+The directory titles and navigation links share Cinzel through
+`assets/css/home.css`, with titles at weight 800 and links at weight 400. The
+shared wordmark style adds gold scroll flourishes to each directory title.
+
+Each directory link has a short destination description in its associated
+`.link-info` tooltip, shown on hover or keyboard focus.
+
 The directory pages use `linkStrike.js` to play the lightning and thunder exit.
-Its final frame and the receiving page share the typography in
+Its final frame and the receiving page share Cinzel Regular typography in
 `assets/css/linkTransition.css`.
 
 To enable the matching arrival on a destination:
@@ -10,7 +17,7 @@ To enable the matching arrival on a destination:
    already using `home.css` have the transition stylesheet through its import.
 
    ```html
-   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400&family=Satisfy&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=DM+Sans:wght@400&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="/assets/css/linkTransition.css">
    <script src="/assets/scripts/linkArrival.js"></script>
    ```
