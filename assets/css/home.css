@@ -41,6 +41,10 @@ body {
     outline-offset: -8px;
 }
 
+.entry-overlay[hidden] {
+    display: none;
+}
+
 .entry-overlay:disabled {
     opacity: 0;
     visibility: hidden;
@@ -72,6 +76,7 @@ body {
 
 .site-background {
     position: fixed;
+    z-index: 0;
     inset: 0;
     overflow: hidden;
     background: #111;
@@ -96,6 +101,7 @@ body {
 
 .home {
     position: relative;
+    z-index: 1;
     display: grid;
     justify-items: center;
     align-content: center;
@@ -494,5 +500,21 @@ body:not(.is-revealed) .modal {
     .is-revealed .directory li,
     .is-revealed .keyboard-hint {
         animation: none;
+    }
+}
+
+/* Keep the video and the foreground in separate, stable layers on touch
+   browsers. WebKit can fail to composite a filtered, transformed video
+   during the fixed overlay's fade. */
+@media (hover: none) and (pointer: coarse) {
+    .entry-overlay,
+    .site-background,
+    .directory-reveal {
+        transition: none;
+    }
+
+    .site-background video {
+        filter: none !important;
+        transform: none;
     }
 }

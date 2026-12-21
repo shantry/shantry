@@ -4,12 +4,22 @@ const entry = document.querySelector('.entry-overlay');
 const title = document.getElementById('site-title');
 const content = document.getElementById('site-directory');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touchScreen = matchMedia('(hover: none) and (pointer: coarse)');
+
+function dismissEntry() {
+    entry.disabled = true;
+    if (touchScreen.matches || reducedMotion.matches) {
+        entry.hidden = true;
+    } else {
+        setTimeout(() => { entry.hidden = true; }, 240);
+    }
+}
 
 content.inert = true;
 
 if (window.shantryArriving) {
-    entry.disabled = true;
     document.body.classList.add('is-entering', 'is-revealed');
+    dismissEntry();
     content.inert = false;
     // Navigation may reset browser autoplay permission. Resume the site's music
     // with the visitor's next interaction if its initial play attempt is blocked.
@@ -30,8 +40,8 @@ if (window.shantryArriving) {
 }
 
 entry.addEventListener('click', () => {
-    entry.disabled = true;
     document.body.classList.add('is-entering');
+    dismissEntry();
 
     // Let the title finish its entrance, then hold it on black for 1.5 seconds.
     setTimeout(() => {
@@ -40,8 +50,13 @@ entry.addEventListener('click', () => {
         title.focus({ preventScroll: true });
     }, reducedMotion.matches ? 0 : 2240);
 
-    audioPlay();
-    videoPlay();
+    const audio = document.getElementById('audio');
+    const video = document.getElementById('video');
+    if (audio) {
+        audio.volume = 0.14;
+        audio.play().catch(() => {});
+    }
+    video?.play().catch(() => {});
 });
 
 document.addEventListener('keydown', (event) => {

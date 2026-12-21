@@ -4,6 +4,11 @@ The directory titles and navigation links share Cinzel through
 `assets/css/home.css`, with titles at weight 800 and links at weight 400. The
 shared wordmark style adds gold scroll flourishes to each directory title.
 
+On touch devices, the entry overlay is removed immediately after tapping.
+The background video uses an unfiltered, unscaled layer and the directory
+expands without a grid transition to avoid mobile WebKit compositing issues.
+Media playback failures do not prevent the directory from being revealed.
+
 Each directory link has a short destination description in its associated
 `.link-info` tooltip, shown on hover or keyboard focus.
 
