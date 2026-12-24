@@ -87,3 +87,17 @@ remembers the visitor's choice in the shared `shantry-theme` local storage key.
 Add page-specific dark colors for custom surfaces and controls with
 `html[data-theme="dark"]` selectors. Scribes uses its existing ribbon controls
 with the same preference.
+
+## Public privacy and terms pages
+
+The public policies live at `/privacy/` and `/terms/` and share `assets/css/legal.css`.
+Obaffle and Coolmath link directly to sections in these documents. Keep existing
+section IDs stable. Update the matching disclosure when a project changes what
+it sends, stores, or shares. The homepage and projects directory link to both
+pages. The IP lookup project explains the external lookup before sending the
+visitor’s address. The old terms popup and its dismissal cookie are retired.
+AdSense settings and consent management are configured separately from these pages.
+
+Preview both policy pages and their links from the site root. Coordinate first
+publication with the Obaffle guest and listener link changes. Confirm the public
+contact address and publication date before release.

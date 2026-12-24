@@ -1,0 +1,65 @@
+:root {
+    color-scheme: light dark;
+    font: 100%/1.65 system-ui, sans-serif;
+    --page: #f8f5ed;
+    --ink: #1f2f28;
+    --accent: #245641;
+    --rule: #c1beae;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #141c18;
+        --ink: #f3ecda;
+        --accent: #aed8bd;
+        --rule: #53665a;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+}
+
+main {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    overflow-wrap: anywhere;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    line-height: 1.15;
+}
+
+h1 {
+    margin: 1.5rem 0 .35rem;
+    font-size: clamp(2.25rem, 7vw, 4rem);
+}
+
+h2 {
+    margin: 2rem 0 .65rem;
+    font-size: 1.6rem;
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: .18em;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1.1rem;
+}
+
+header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+p, ul {
+    margin: .65rem 0 1rem;
+}

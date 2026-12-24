@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&amp;family=DM+Sans:wght@400&amp;display=swap">
     <link rel="stylesheet" href="/assets/css/linkTransition.css">
     <script src="/assets/scripts/linkArrival.js"></script>
   <title>cool website</title>
-  <script>window.onload = async () => {
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('lookup').addEventListener('click', beginLookup, { once: true });
+    });
+
+    async function beginLookup() {
+      const intro = document.getElementById('intro');
+      const start = document.getElementById('start');
+      intro.hidden = true;
       const video = document.getElementById('video');
       const loading = document.getElementById('loading');
+      loading.style.display = 'flex';
       const data = document.getElementById('data');
 
       const error = message => {
@@ -137,7 +149,8 @@
       } catch (e) {
         error(`${e.message}`)
       }
-    }</script>
+    }
+  </script>
   <style>
     * {
       background: white,
@@ -168,6 +181,18 @@
       position: absolute;
       top: 0;
       left: 0;
+    }
+
+    #intro {
+      position: relative;
+      z-index: 3;
+      max-width: 29rem;
+      padding: 1rem;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    #lookup, #start {
+      cursor: pointer;
     }
 
     #loading {
@@ -201,7 +226,14 @@
 </head>
 
 <body>
-  <div id="loading">Loading...</div>
-  <div id="start" style="display: none">Click to Start!</div>
+  <main id="intro">
+    <h1>IP lookup prank</h1>
+    <p>Starting the lookup sends your public IP address to external services for approximate location and network details. The prank displays those results and details from your browser and device.</p>
+    <p><a href="/privacy/#ip-lookup">How the lookup uses your information</a></p>
+    <button type="button" id="lookup">Run IP lookup</button>
+  </main>
+  <div id="loading" role="status" style="display: none">Loading…</div>
+  <button type="button" id="start" style="display: none">Play the prank</button>
   <div id="data"></div><video loop id="video" playingline style="display: none; pointer-events: none"></video>
 </body>
+</html>

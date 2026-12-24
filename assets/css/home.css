@@ -444,42 +444,15 @@ body.is-navigating {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.modal {
-    position: fixed;
-    z-index: 4;
-    inset: 0;
-    display: none;
-    overflow: auto;
-    padding: 1rem;
-    background: #000b;
+.site-legal {
+    margin: 1rem 0;
+    font-size: .85rem;
+    text-align: center;
 }
 
-body:not(.is-revealed) .modal {
-    visibility: hidden;
-}
-
-.modal-content {
-    width: min(100%, 34rem);
-    margin: min(18vh, 8rem) auto 0;
-    padding: 1.5rem;
-    border: 1px solid #ab997263;
-    border-radius: .7rem;
-    background: #101813;
-}
-
-.modal-content h2 {
-    margin: 0;
-}
-
-.modal-content button {
-    margin: 0 .4rem .4rem 0;
-    padding: .55rem .85rem;
-    border: 1px solid var(--gold);
-    border-radius: .3rem;
-    background: #1d2b22;
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
+.site-legal a {
+    color: inherit;
+    text-underline-offset: .2em;
 }
 
 @media (prefers-reduced-motion: reduce) {

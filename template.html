@@ -20,7 +20,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;800&family=Dancing+Script:wght@600&family=DM+Sans:wght@400;600;700&family=Satisfy&display=swap" rel="stylesheet">
 
         <!-- Stylesheets -->
-        <link rel="stylesheet" href="/assets/css/home.css?v=4">
+        <link rel="stylesheet" href="/assets/css/home.css?v=5">
 
         <!-- Scripts -->
     <script src="/assets/scripts/linkArrival.js"></script>
@@ -28,7 +28,6 @@
         <script src="/assets/scripts/lapDance.js" defer></script>
         <script src="/assets/scripts/mediaPlay.js" defer></script>
         <script type="module" src="/assets/scripts/directoryPage.js?v=2"></script>
-        <script src="/assets/scripts/privacyPopUp.js" defer></script>
     </head>
 
     <body>
@@ -91,6 +90,7 @@
                             </li>
                         </ul>
                     </nav>
+                    <footer class="site-legal"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
                     <p class="keyboard-hint">press <kbd>a</kbd> for money</p>
                 </div>
             </div>
@@ -100,14 +100,5 @@
         <div class="lightning" aria-hidden="true"><canvas></canvas></div>
         <audio id="thunder" src="/assets/audio/thunder.mp3" preload="auto"></audio>
 
-        <!--Privacy Modal-->
-        <div id="privacy-modal" class="modal">
-            <div class="modal-content">
-                <h2>Terms and Conditions</h2>
-                <p>We value your privacy. By continuing to use this site, you agree to our terms and conditions as listed at shantry.com/terms. Please take a moment to review the full document.</p>
-                <button id="read-privacy">Read Terms and Conditions</button>
-                <button id="accept-privacy">Accept Our Terms</button>
-            </div>
-        </div>
     </body>
 </html>
