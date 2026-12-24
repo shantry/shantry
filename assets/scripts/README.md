@@ -6,8 +6,16 @@ shared wordmark style adds gold scroll flourishes to each directory title.
 
 On touch devices, the entry overlay is removed immediately after tapping.
 The background video uses an unfiltered, unscaled layer and the directory
-expands without a grid transition to avoid mobile WebKit compositing issues.
-Media playback failures do not prevent the directory from being revealed.
+switches to block layout on reveal. The homepage starts entry independently
+of confetti and lightning. If the exit script fails, links still navigate.
+The title and directory each clear their entrance animations after 850 ms
+so a paused animation cannot leave them transparent. Keep this timeout
+longer than the last staggered animation including its delay.
+
+To check mobile entry, stall the confetti, linkStrike, font and media requests
+and tap before the page finishes loading. The title should be visible within
+a second and links usable after the 2.24-second intro. Repeat with animations
+paused at tap time and check that all links are visible by 3.2 seconds.
 
 Each directory link has a short destination description in its associated
 `.link-info` tooltip, shown on hover or keyboard focus.

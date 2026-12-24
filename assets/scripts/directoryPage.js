@@ -1,4 +1,5 @@
-import './linkStrike.js';
+// Entry and plain links must work while the optional exit effects load.
+import('./linkStrike.js').catch(() => {});
 
 const entry = document.querySelector('.entry-overlay');
 const title = document.getElementById('site-title');
@@ -6,7 +7,14 @@ const content = document.getElementById('site-directory');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const touchScreen = matchMedia('(hover: none) and (pointer: coarse)');
 
+// The title finishes at 740ms and the last staggered row by 790ms.
+// Clear their transparent keyframes even if the animation clock stalls.
+function finishEntrance(element) {
+    setTimeout(() => element.classList.add('entrance-complete'), 850);
+}
+
 function dismissEntry() {
+    finishEntrance(title);
     entry.disabled = true;
     if (touchScreen.matches || reducedMotion.matches) {
         entry.hidden = true;
@@ -15,12 +23,18 @@ function dismissEntry() {
     }
 }
 
+function revealDirectory() {
+    document.body.classList.add('is-revealed');
+    content.inert = false;
+    finishEntrance(content);
+}
+
 content.inert = true;
 
 if (window.shantryArriving) {
-    document.body.classList.add('is-entering', 'is-revealed');
+    document.body.classList.add('is-entering');
     dismissEntry();
-    content.inert = false;
+    revealDirectory();
     // Navigation may reset browser autoplay permission. Resume the site's music
     // with the visitor's next interaction if its initial play attempt is blocked.
     const audio = document.getElementById('audio');
@@ -45,8 +59,7 @@ entry.addEventListener('click', () => {
 
     // Let the title finish its entrance, then hold it on black for 1.5 seconds.
     setTimeout(() => {
-        document.body.classList.add('is-revealed');
-        content.inert = false;
+        revealDirectory();
         title.focus({ preventScroll: true });
     }, reducedMotion.matches ? 0 : 2240);
 

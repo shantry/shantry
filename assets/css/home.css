@@ -444,6 +444,12 @@ body.is-navigating {
     to { opacity: 1; transform: translateY(0); }
 }
 
+.wordmark.entrance-complete,
+.entrance-complete .directory li,
+.entrance-complete .keyboard-hint {
+    animation: none;
+}
+
 .site-legal {
     margin: 1rem 0;
     font-size: .85rem;
@@ -489,6 +495,11 @@ body.is-navigating {
     .site-background,
     .directory-reveal {
         transition: none;
+    }
+
+    /* Avoid a collapsed grid track persisting after the tap. */
+    .is-revealed .directory-reveal {
+        display: block;
     }
 
     .site-background video {
