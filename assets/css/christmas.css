@@ -1,0 +1,86 @@
+/* Christmas greeting and snowfall on the homepage. */
+.christmas-intro {
+    position: relative;
+    max-width: 100%;
+}
+
+.christmas-greeting {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% + .65rem);
+    margin: 0;
+    font: 400 clamp(.8rem, 2.7vw, 1.35rem)/1.5 'Cinzel', Georgia, serif;
+    letter-spacing: .14em;
+    text-align: center;
+    white-space: nowrap;
+    color: #ef9b99;
+    text-shadow: 0 0 .55em #e13d3d80;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 510ms ease, visibility 0s linear 510ms;
+    pointer-events: none;
+}
+
+.christmas-greeting span:nth-child(2) {
+    color: #99dab3;
+    text-shadow: 0 0 .55em #37a76c80;
+}
+
+.is-entering:not(.is-revealed) .christmas-greeting {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 560ms ease 180ms, visibility 0s;
+}
+
+.christmas-snow {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.christmas-snow::before,
+.christmas-snow::after {
+    position: absolute;
+    inset: -400px -16px 0;
+    content: '';
+    background-repeat: repeat;
+}
+
+.christmas-snow::before {
+    background-image:
+        radial-gradient(circle at 37px 49px, #e8f6ff91 1px, transparent 2px),
+        radial-gradient(circle at 142px 213px, #e8f6ff66 1px, transparent 2px),
+        radial-gradient(circle at 287px 107px, #e8f6ff80 1px, transparent 2px),
+        radial-gradient(circle at 324px 356px, #fff7 1px, transparent 2px);
+    background-size: 390px 400px;
+    animation: christmas-fall 30s linear infinite;
+}
+
+.christmas-snow::after {
+    background-image:
+        radial-gradient(circle at 81px 82px, #fff9 1px, #dcf0ff35 2px, transparent 3px),
+        radial-gradient(circle at 295px 181px, #fffb 1.5px, #dcf0ff45 2px, transparent 3px),
+        radial-gradient(circle at 439px 329px, #fff8 1px, #dcf0ff35 2px, transparent 3px);
+    background-size: 530px 400px;
+    animation: christmas-fall 21s linear infinite;
+    opacity: .7;
+}
+
+@keyframes christmas-fall {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(12px, 200px); }
+    100% { transform: translate(0, 400px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-greeting {
+        transition: none;
+    }
+
+    .christmas-snow::before,
+    .christmas-snow::after {
+        animation: none;
+    }
+}

@@ -96,6 +96,18 @@ Add page-specific dark colors for custom surfaces and controls with
 `html[data-theme="dark"]` selectors. Scribes uses its existing ribbon controls
 with the same preference.
 
+### Christmas homepage
+
+The homepage alone loads `assets/css/christmas.css`. A seasonal greeting
+above the original wordmark appears during the title-only entrance and fades
+when the directory is revealed. Two sparse layers of gently drifting snow
+overlay the existing background video. Reduced-motion visitors see stationary
+snow and the normal immediate directory reveal.
+
+To end the seasonal theme, remove the Christmas stylesheet and greeting
+and snow elements from `index.html`, restoring the original standalone
+wordmark. Remove the unused seasonal stylesheet.
+
 ## Public privacy and terms pages
 
 The public policies live at `/privacy/` and `/terms/` and share `assets/css/legal.css`.
