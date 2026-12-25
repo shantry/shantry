@@ -48,7 +48,9 @@ fades the overlay away as its content becomes ready. The fragment travels across
 origins and through ordinary redirects without changing server request routes.
 Direct visits and reduced-motion navigation use the normal page entry. Directory
 pages reveal their content automatically on a transition arrival and resume
-music on user interaction if autoplay is blocked.
+music on user interaction if autoplay is blocked. The homepage sets its
+background music volume to 35% through `data-background-volume` on the body.
+Other directory pages use the default 14%.
 
 On touch devices, the outgoing transition pauses background music and starts
 thunder in the tap handler, without requiring the audio to be seekable first.

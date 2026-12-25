@@ -6,6 +6,7 @@ const title = document.getElementById('site-title');
 const content = document.getElementById('site-directory');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const touchScreen = matchMedia('(hover: none) and (pointer: coarse)');
+const backgroundVolume = Number(document.body.dataset.backgroundVolume ?? 0.14);
 
 // The title finishes at 740ms and the last staggered row by 790ms.
 // Clear their transparent keyframes even if the animation clock stalls.
@@ -39,7 +40,7 @@ if (window.shantryArriving) {
     // with the visitor's next interaction if its initial play attempt is blocked.
     const audio = document.getElementById('audio');
     const video = document.getElementById('video');
-    audio.volume = 0.14;
+    audio.volume = backgroundVolume;
     video.play().catch(() => {});
     audio.play().catch(() => {
         const resumeAudio = () => {
@@ -66,7 +67,7 @@ entry.addEventListener('click', () => {
     const audio = document.getElementById('audio');
     const video = document.getElementById('video');
     if (audio) {
-        audio.volume = 0.14;
+        audio.volume = backgroundVolume;
         audio.play().catch(() => {});
     }
     video?.play().catch(() => {});
