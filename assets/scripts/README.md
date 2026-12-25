@@ -70,7 +70,7 @@ does not support these range requests.
 
 All existing local HTML destinations of the lightning-enabled directories are
 wired, along with the homepage's five separately hosted destinations (Drop Zone,
-RadiObama, TubeDrop, Gather Round Trivia and RSVP). External partner links and
+RadiObama, **you**, Gather Round Trivia and RSVP). External partner links and
 missing destinations retain ordinary navigation after the lightning exit.
 
 For the separately hosted apps, the shared assets are mirrored at
