@@ -4,21 +4,20 @@ The directory titles use Cinzel at weight 800, and navigation links use
 Dancing Script at weight 600 through `assets/css/home.css`. The
 shared wordmark style adds gold scroll flourishes to each directory title.
 
-All directory pages render their title and links by default. Desktop visitors
-get the existing entry animation once its click handler is installed. On touch
-devices and viewports up to 48rem, the title and links are immediately usable
-and the button below the directory starts the optional background media. The
-background audio and video use native HTML with preload disabled. Fonts load
-without blocking the initial page, and optional exit effects load independently.
-The desktop title and directory clear their entrance animations after 850 ms
-so a paused animation cannot leave them transparent.
+Every directory includes a self-contained first-paint layout in its HTML.
+Touch devices and narrow viewports use that static layout, with an optional
+music button and ordinary navigation. They do not instantiate the background
+video or animated exit layers. Fonts and desktop styles load asynchronously.
+Desktop visitors retain the original entry, video and lightning effects after
+the desktop stylesheet loads. The desktop title and directory clear their
+entrance animations after 850 ms so a paused animation cannot leave them
+transparent.
 
-To check mobile entry, block or stall the directory script, confetti, linkStrike,
-font and media requests. The title and links should remain visible and usable
-while those requests are pending or unavailable. With the directory script
-loaded, tap the media button and verify that links remain visible before and
-after playback begins. Check navigation to the projects directory and desktop
-entry separately.
+To verify the mobile layout, stall all external stylesheets, the directory
+script, fonts and media requests. The six homepage links and title should
+still be visible and usable. With scripts enabled, tap the music button and
+verify the links remain visible and the video element is absent. Navigate to
+the projects directory and verify the desktop entry and exit separately.
 
 Each directory link has a short destination description in its associated
 `.link-info` tooltip, shown on hover or keyboard focus.
@@ -55,10 +54,10 @@ music on user interaction if autoplay is blocked. The homepage sets its
 background music volume to 35% through `data-background-volume` on the body.
 Other directory pages use the default 14%.
 
-On touch devices, the outgoing transition pauses background music and starts
-thunder in the tap handler, without requiring the audio to be seekable first.
-If playback is unavailable, the link still navigates after the visual transition.
-Going back restores music that was playing before the strike.
+The desktop outgoing transition pauses background music and starts thunder
+in the click handler. If playback is unavailable, the link still navigates
+after the visual transition. Going back restores music that was playing
+before the strike.
 
 For mobile preview testing, use a server that supports byte ranges for MP3 and
 MP4 playback. From the repository root:
@@ -106,8 +105,8 @@ with the same preference.
 The homepage alone loads `assets/css/christmas.css`. A seasonal greeting
 above the original wordmark appears during the desktop title-only entrance and fades
 when the directory is revealed. Mobile visitors see the greeting above the title
-when the directory opens. Two sparse layers of gently drifting snow
-overlay the existing background video. Reduced-motion visitors see stationary
+when the directory opens. Two sparse layers of gently drifting snow overlay
+the desktop background video. Reduced-motion visitors see stationary
 snow and the normal immediate directory reveal.
 
 To end the seasonal theme, remove the Christmas stylesheet and greeting

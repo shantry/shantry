@@ -129,6 +129,8 @@ function navigateWithStrike(event) {
     exitTitle.style.setProperty('--exit-y', `${y - height / 2}px`);
     exitTitle.style.setProperty('--exit-scale', startScale);
 
+    exitTitle.parentElement.hidden = false;
+    lightning.hidden = false;
     document.body.classList.add('is-navigating');
     home.inert = true;
 
@@ -167,6 +169,8 @@ for (const link of home.querySelectorAll('.directory a')) {
 window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
     document.body.classList.remove('is-navigating');
+    exitTitle.parentElement.hidden = true;
+    lightning.hidden = true;
     home.inert = false;
     if (resumeMusic) {
         resumeMusic = false;
