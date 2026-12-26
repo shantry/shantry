@@ -51,7 +51,7 @@ body {
     pointer-events: none;
 }
 
-.entry-overlay span {
+.entry-pending .entry-overlay span {
     animation: prompt-arrive 740ms var(--ease-out) both;
 }
 
@@ -120,6 +120,9 @@ body {
     overflow-wrap: anywhere;
     text-align: center;
     text-shadow: 0 0 .13em #fffc, 0 0 .36em #fff8, 0 .06em .4em #000b;
+}
+
+.entry-pending .wordmark {
     visibility: hidden;
 }
 
@@ -184,10 +187,15 @@ body {
 
 .directory-reveal {
     display: grid;
-    grid-template-rows: 0fr;
+    grid-template-rows: 1fr;
     width: min(100%, 42rem);
-    visibility: hidden;
     transition: grid-template-rows 720ms var(--ease-out);
+}
+
+.entry-pending .directory-reveal,
+.is-entering:not(.is-revealed) .directory-reveal {
+    grid-template-rows: 0fr;
+    visibility: hidden;
 }
 
 .directory-content {
@@ -196,6 +204,11 @@ body {
     min-height: 0;
     margin-inline: auto;
     padding-inline: .45rem;
+    overflow: visible;
+}
+
+.entry-pending .directory-content,
+.is-entering:not(.is-revealed) .directory-content {
     overflow: hidden;
 }
 
@@ -212,19 +225,24 @@ body {
     overflow: visible;
 }
 
-@media (scripting: none) {
-    .entry-overlay {
-        display: none;
-    }
+/* Mobile entry is an optional media control beneath the usable directory. */
+.entry-overlay.media-entry {
+    position: static;
+    margin-top: .75rem;
+    padding: .4rem 1rem;
+    border: 1px solid var(--gold);
+    border-radius: .25rem;
+    background: #111;
+    font: 400 1.2rem/1.4 'Satisfy', cursive;
+    transition: none;
+}
 
-    .wordmark,
-    .directory-reveal {
-        visibility: visible;
-    }
+.media-entry .entry-overlay__tap {
+    display: block;
+}
 
-    .directory-reveal {
-        grid-template-rows: 1fr;
-    }
+.media-entry .entry-overlay__click {
+    display: none;
 }
 
 .directory {
@@ -490,7 +508,7 @@ body.is-navigating {
 /* Keep the video and the foreground in separate, stable layers on touch
    browsers. WebKit can fail to composite a filtered, transformed video
    during the fixed overlay's fade. */
-@media (hover: none) and (pointer: coarse) {
+@media (hover: none), (max-width: 48rem) {
     .entry-overlay,
     .site-background,
     .directory-reveal {
@@ -498,8 +516,13 @@ body.is-navigating {
     }
 
     /* Avoid a collapsed grid track persisting after the tap. */
-    .is-revealed .directory-reveal {
+    .directory-reveal {
         display: block;
+    }
+
+    .is-revealed .directory li,
+    .is-revealed .keyboard-hint {
+        animation: none;
     }
 
     .site-background video {

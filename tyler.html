@@ -17,28 +17,21 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;800&family=Dancing+Script:wght@600&family=DM+Sans:wght@400;600;700&family=Satisfy&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;800&family=Dancing+Script:wght@600&family=DM+Sans:wght@400;600;700&family=Satisfy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
         <!-- Stylesheets -->
-        <link rel="stylesheet" href="/assets/css/home.css?v=5">
+        <link rel="stylesheet" href="/assets/css/home.css?v=7">
 
         <!-- Scripts -->
-    <script src="/assets/scripts/linkArrival.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js" defer></script>
-        <script src="/assets/scripts/lapDance.js" defer></script>
-        <script src="/assets/scripts/mediaPlay.js" defer></script>
-        <script type="module" src="/assets/scripts/directoryPage.js?v=2"></script>
+        <script src="/assets/scripts/linkArrival.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js" async></script>
+        <script src="/assets/scripts/lapDance.js" async></script>
     </head>
 
     <body>
-        <button type="button" class="entry-overlay">
-            <span class="entry-overlay__tap">tap to enter</span>
-            <span class="entry-overlay__click">click to enter</span>
-        </button>
-
         <div class="site-background" aria-hidden="true">
-            <audio id="audio" src="/assets/audio/audio.mp3" loop muted preload="auto"></audio>
-            <video id="video" src="/assets/images/tyler.mp4" loop playsinline autoplay preload="auto"></video>
+            <audio id="audio" src="/assets/audio/audio.mp3" loop muted preload="none"></audio>
+            <video id="video" src="/assets/images/tyler.mp4" loop playsinline preload="none"></video>
         </div>
 
         <main class="home">
@@ -95,11 +88,16 @@
                     <p class="keyboard-hint">press <kbd>a</kbd> for tyler norman autograph</p>
                 </div>
             </div>
+            <button type="button" class="entry-overlay" hidden>
+                <span class="entry-overlay__tap">tap to enter</span>
+                <span class="entry-overlay__click">click to enter</span>
+            </button>
         </main>
 
         <div class="link-exit" aria-hidden="true"><p class="link-exit__title"></p></div>
         <div class="lightning" aria-hidden="true"><canvas></canvas></div>
         <audio id="thunder" src="/assets/audio/thunder.mp3" preload="auto"></audio>
 
+        <script type="module" src="/assets/scripts/directoryPage.js?v=5"></script>
     </body>
 </html>

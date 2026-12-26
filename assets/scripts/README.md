@@ -4,18 +4,21 @@ The directory titles use Cinzel at weight 800, and navigation links use
 Dancing Script at weight 600 through `assets/css/home.css`. The
 shared wordmark style adds gold scroll flourishes to each directory title.
 
-On touch devices, the entry overlay is removed immediately after tapping.
-The background video uses an unfiltered, unscaled layer and the directory
-switches to block layout on reveal. The homepage starts entry independently
-of confetti and lightning. If the exit script fails, links still navigate.
-The title and directory each clear their entrance animations after 850 ms
-so a paused animation cannot leave them transparent. Keep this timeout
-longer than the last staggered animation including its delay.
+All directory pages render their title and links by default. Desktop visitors
+get the existing entry animation once its click handler is installed. On touch
+devices and viewports up to 48rem, the title and links are immediately usable
+and the button below the directory starts the optional background media. The
+background audio and video use native HTML with preload disabled. Fonts load
+without blocking the initial page, and optional exit effects load independently.
+The desktop title and directory clear their entrance animations after 850 ms
+so a paused animation cannot leave them transparent.
 
-To check mobile entry, stall the confetti, linkStrike, font and media requests
-and tap before the page finishes loading. The title should be visible within
-a second and links usable after the 2.24-second intro. Repeat with animations
-paused at tap time and check that all links are visible by 3.2 seconds.
+To check mobile entry, block or stall the directory script, confetti, linkStrike,
+font and media requests. The title and links should remain visible and usable
+while those requests are pending or unavailable. With the directory script
+loaded, tap the media button and verify that links remain visible before and
+after playback begins. Check navigation to the projects directory and desktop
+entry separately.
 
 Each directory link has a short destination description in its associated
 `.link-info` tooltip, shown on hover or keyboard focus.
@@ -101,8 +104,9 @@ with the same preference.
 ### Christmas homepage
 
 The homepage alone loads `assets/css/christmas.css`. A seasonal greeting
-above the original wordmark appears during the title-only entrance and fades
-when the directory is revealed. Two sparse layers of gently drifting snow
+above the original wordmark appears during the desktop title-only entrance and fades
+when the directory is revealed. Mobile visitors see the greeting above the title
+when the directory opens. Two sparse layers of gently drifting snow
 overlay the existing background video. Reduced-motion visitors see stationary
 snow and the normal immediate directory reveal.
 

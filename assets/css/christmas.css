@@ -84,3 +84,14 @@
         animation: none;
     }
 }
+
+/* The mobile directory opens immediately, so show its greeting above the title. */
+@media (hover: none), (max-width: 48rem) {
+    .christmas-greeting {
+        position: static;
+        margin-bottom: .65rem;
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+    }
+}
