@@ -2,92 +2,78 @@ const entry = document.querySelector('.entry-overlay');
 const title = document.getElementById('site-title');
 const content = document.getElementById('site-directory');
 const background = document.querySelector('.site-background');
-const desktopStyle = document.getElementById('desktop-style');
+const style = document.getElementById('directory-style');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const mobile = navigator.maxTouchPoints > 0 || matchMedia('(hover: none), (max-width: 48rem)').matches;
-const backgroundVolume = Number(document.body.dataset.backgroundVolume ?? 0.14);
 const audio = document.getElementById('audio');
+const video = document.getElementById('video');
 
 function playMedia() {
-    if (audio) {
-        audio.volume = backgroundVolume;
-        audio.play().catch(() => {});
-    }
-    if (mobile) return;
-    const visuals = background.querySelector('.background-visuals');
-    if (visuals) {
-        background.append(visuals.content.cloneNode(true));
-        visuals.remove();
-    }
-    const video = document.getElementById('video');
-    if (video) {
-        background.hidden = false;
-        video.playbackRate = Number(video.dataset.playbackRate || 1);
-        video.play().catch(() => {});
-    }
+    if (document.body.classList.contains('is-navigating')) return;
+    // A transition arrival or a restored tab may need another user gesture.
+    if (video.paused && !video.error) video.play().catch(() => {});
+    if (!audio.muted && audio.paused && !audio.error) audio.play().catch(() => {});
+}
+
+function startBackground() {
+    background.hidden = false;
+    video.muted = video.defaultMuted;
+    video.defaultPlaybackRate = Number(video.dataset.playbackRate || 1);
+    video.playbackRate = video.defaultPlaybackRate;
+    audio.volume = Number(document.body.dataset.backgroundVolume ?? 0.14);
+    playMedia();
+    document.addEventListener('click', playMedia);
+    document.addEventListener('keydown', playMedia);
+    window.addEventListener('pageshow', playMedia);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) playMedia();
+    });
 }
 
 function revealDirectory() {
-    document.body.classList.remove('entry-pending');
     document.body.classList.add('is-revealed');
     title.classList.add('entrance-complete');
     content.inert = false;
-    if (mobile) content.classList.add('entrance-complete');
-    else setTimeout(() => content.classList.add('entrance-complete'), 850);
+    // Clear the transparent keyframes and collapsed track even on a paused animation clock.
+    setTimeout(() => document.body.classList.add('entrance-complete'), 1000);
 }
 
 entry.addEventListener('click', () => {
-    document.body.classList.remove('entry-pending');
+    document.body.classList.replace('entry-pending', 'is-entering');
     entry.disabled = true;
-    if (entry.classList.contains('media-entry') || mobile || reducedMotion.matches) {
+    if (reducedMotion.matches) {
         entry.hidden = true;
         revealDirectory();
+        title.focus({ preventScroll: true });
     } else {
-        document.body.classList.add('is-entering');
-        setTimeout(() => title.classList.add('entrance-complete'), 850);
         setTimeout(() => { entry.hidden = true; }, 240);
+        setTimeout(() => title.classList.add('entrance-complete'), 850);
         setTimeout(() => {
             revealDirectory();
             title.focus({ preventScroll: true });
         }, 2240);
     }
-    playMedia();
+    // Start both tracks inside the tap. Neither is a prerequisite for revealing links.
+    startBackground();
 });
 
-function enableDesktop() {
-    if (entry.disabled || document.body.classList.contains('is-revealed')) return;
-    entry.classList.remove('media-entry');
+function enableEffects() {
+    document.documentElement.classList.remove('loading-effects');
+    import('./linkStrike.js?v=2').catch(() => {});
+    if (window.shantryArriving || content.contains(document.activeElement) || window.scrollY > 0) {
+        revealDirectory();
+        startBackground();
+        return;
+    }
     document.body.classList.add('entry-pending');
     content.inert = true;
     entry.hidden = false;
-    import('./linkStrike.js?v=2').catch(() => {});
 }
 
-// All devices start with usable links in ordinary HTML. Only a desktop with
-// its optional stylesheet loaded can enable the full-screen entrance.
-if (mobile) {
-    // Also tolerate a browser combining an older cached page with this script.
-    background.hidden = true;
-    document.body.classList.add('is-entering');
-    revealDirectory();
-    entry.classList.add('media-entry');
-    entry.querySelector('.entry-overlay__tap').textContent = 'tap to play music';
-    entry.hidden = false;
-} else if (window.shantryArriving) {
-    revealDirectory();
-    playMedia();
-    import('./linkStrike.js?v=2').catch(() => {});
+// Leave the plain HTML links alone until the entry handler and styles are both ready.
+if (style.media === 'all') {
+    enableEffects();
 } else {
-    entry.classList.add('media-entry');
-    entry.querySelector('.entry-overlay__tap').textContent = 'tap to play music';
-    entry.hidden = false;
-    if (desktopStyle) {
-        if (desktopStyle.media === 'screen') {
-            enableDesktop();
-        } else {
-            desktopStyle.addEventListener('load', enableDesktop, { once: true });
-        }
-    }
+    style.addEventListener('load', enableEffects, { once: true });
 }
 
 document.addEventListener('keydown', (event) => {

@@ -27,6 +27,8 @@ body {
     inset: 0;
     display: grid;
     place-items: center;
+    width: 100%;
+    height: 100%;
     border: 0;
     background: #000;
     color: var(--ink);
@@ -74,22 +76,20 @@ body {
     inset: 0;
     overflow: hidden;
     background: #111;
-    opacity: 0;
     pointer-events: none;
-    transition: opacity 950ms ease;
 }
 
 .site-background video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.04);
+    display: block;
 }
 
 .site-background::after {
     position: absolute;
     inset: 0;
-    background: #0008;
+    background: #000;
     content: '';
 }
 
@@ -206,8 +206,15 @@ body {
     overflow: hidden;
 }
 
-.is-revealed .site-background {
-    opacity: 1;
+/* Fade the shade, keeping the video on a stable, fully opaque layer. */
+.is-revealed .site-background::after {
+    background: #0008;
+    transition: background-color 950ms ease;
+}
+
+.entrance-complete .site-background::after,
+.entrance-complete .directory-reveal {
+    transition: none;
 }
 
 .is-revealed .directory-reveal {
@@ -217,26 +224,6 @@ body {
 
 .is-revealed .directory-content {
     overflow: visible;
-}
-
-/* Mobile entry is an optional media control beneath the usable directory. */
-.entry-overlay.media-entry {
-    position: static;
-    margin-top: .75rem;
-    padding: .4rem 1rem;
-    border: 1px solid var(--gold);
-    border-radius: .25rem;
-    background: #111;
-    font: 400 1.2rem/1.4 'Satisfy', cursive;
-    transition: none;
-}
-
-.media-entry .entry-overlay__tap {
-    display: block;
-}
-
-.media-entry .entry-overlay__click {
-    display: none;
 }
 
 .directory {
@@ -457,6 +444,10 @@ body.is-navigating {
     to { opacity: 1; transform: translateY(0); }
 }
 
+.entrance-complete .directory-reveal {
+    grid-template-rows: auto;
+}
+
 .wordmark.entrance-complete,
 .entrance-complete .directory li,
 .entrance-complete .keyboard-hint {
@@ -480,7 +471,7 @@ body.is-navigating {
     }
 
     .entry-overlay,
-    .site-background,
+    .is-revealed .site-background::after,
     .directory-reveal,
     .directory a,
     .directory a::before {
@@ -497,31 +488,5 @@ body.is-navigating {
     .is-revealed .directory li,
     .is-revealed .keyboard-hint {
         animation: none;
-    }
-}
-
-/* Keep the video and the foreground in separate, stable layers on touch
-   browsers. WebKit can fail to composite a filtered, transformed video
-   during the fixed overlay's fade. */
-@media (hover: none), (max-width: 48rem) {
-    .entry-overlay,
-    .site-background,
-    .directory-reveal {
-        transition: none;
-    }
-
-    /* Avoid a collapsed grid track persisting after the tap. */
-    .directory-reveal {
-        display: block;
-    }
-
-    .is-revealed .directory li,
-    .is-revealed .keyboard-hint {
-        animation: none;
-    }
-
-    .site-background video {
-        filter: none !important;
-        transform: none;
     }
 }

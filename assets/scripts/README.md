@@ -4,20 +4,36 @@ The directory titles use Cinzel at weight 800, and navigation links use
 Dancing Script at weight 600 through `assets/css/home.css`. The
 shared wordmark style adds gold scroll flourishes to each directory title.
 
-Every directory includes a self-contained first-paint layout in its HTML.
-Touch devices and narrow viewports use that static layout, with an optional
-music button and ordinary navigation. They do not instantiate the background
-video or animated exit layers. Fonts and desktop styles load asynchronously.
-Desktop visitors retain the original entry, video and lightning effects after
-the desktop stylesheet loads. The desktop title and directory clear their
-entrance animations after 850 ms so a paused animation cannot leave them
-transparent.
+Every directory has a self-contained HTML layout. On touch and desktop,
+the entry button appears once the directory script and stylesheet are ready.
+An inline script gives them up to 700 ms before showing the plain links to
+avoid a flash of content during startup. With JavaScript disabled the
+links are visible immediately. Keep the stylesheet and module version
+parameters in sync across all seven directories.
 
-To verify the mobile layout, stall all external stylesheets, the directory
-script, fonts and media requests. The six homepage links and title should
-still be visible and usable. With scripts enabled, tap the music button and
-verify the links remain visible and the video element is absent. Navigate to
-the projects directory and verify the desktop entry and exit separately.
+The entry tap starts inline video and music together. The title and links
+appear on timers independent of media loading. The shade fades above the
+video so the playing layer stays opaque. The title clears its animation
+after 850 ms and the directory clears its animations and grid transition
+one second after reveal. Reduced motion skips the timed entrance and strike.
+
+The homepage, Projects and Misleading Browser use the silent, pre-blurred
+H.264 copy at `/assets/images/scheleton-soft.mp4`. Keep the original
+`/scheleton.mp4` for pages using the sharp version. Tyler uses an H.264
+copy with its original audio. Both copies have the MP4 index at the front.
+To regenerate them from the repository root, run
+
+```sh
+ffmpeg -i scheleton.mp4 -map 0:v -an -vf 'gblur=sigma=4:steps=3,scale=384:384' -c:v libx264 -preset fast -crf 22 -pix_fmt yuv420p -movflags +faststart assets/images/scheleton-soft.mp4
+ffmpeg -i assets/images/tyler.mp4 -c:a copy -c:v libx264 -crf 23 -preset fast -pix_fmt yuv420p -movflags +faststart assets/images/tyler-h264.mp4
+```
+
+Verify with touch WebKit, touch Chromium and a desktop window. Tap or
+click to enter, check that video frames visibly change and `video.currentTime`
+advances, then follow games/projects through the lightning exit. Projects
+should reveal without a second entry prompt. Repeat with stalled CSS or
+scripts and check that all six homepage links work. With stalled media
+or paused animations, enter and confirm the links still appear and navigate.
 
 Each directory link has a short destination description in its associated
 `.link-info` tooltip, shown on hover or keyboard focus.
@@ -54,8 +70,8 @@ music on user interaction if autoplay is blocked. The homepage sets its
 background music volume to 35% through `data-background-volume` on the body.
 Other directory pages use the default 14%.
 
-The desktop outgoing transition pauses background music and starts thunder
-in the click handler. If playback is unavailable, the link still navigates
+The outgoing transition pauses background music and starts thunder
+in the tap or click handler. If playback is unavailable, the link still navigates
 after the visual transition. Going back restores music that was playing
 before the strike.
 
@@ -67,7 +83,7 @@ npm exec --yes --package=http-server@14.1.1 -- http-server . -a 192.168.1.222 -p
 ```
 
 A request with `Range: bytes=0-1` to `/assets/audio/thunder.mp3` or
-`/scheleton.mp4` should return HTTP 206. Python's default static server
+`/assets/images/scheleton-soft.mp4` should return HTTP 206. Python's default static server
 does not support these range requests.
 
 All existing local HTML destinations of the lightning-enabled directories are
@@ -103,11 +119,10 @@ with the same preference.
 ### Christmas homepage
 
 The homepage alone loads `assets/css/christmas.css`. A seasonal greeting
-above the original wordmark appears during the desktop title-only entrance and fades
-when the directory is revealed. Mobile visitors see the greeting above the title
-when the directory opens. Two sparse layers of gently drifting snow overlay
-the desktop background video. Reduced-motion visitors see stationary
-snow and the normal immediate directory reveal.
+above the original wordmark appears during the title entrance and fades
+when the directory is revealed. Two sparse layers of gently drifting snow
+overlay the background video on touch and desktop. Reduced-motion visitors
+see stationary snow and the immediate directory reveal.
 
 To end the seasonal theme, remove the Christmas stylesheet and greeting
 and snow elements from `index.html`, restoring the original standalone

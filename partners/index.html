@@ -13,11 +13,12 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;800&family=Dancing+Script:wght@600&family=DM+Sans:wght@400;600;700&family=Satisfy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
-        <!-- The directory has a complete first-paint layout before optional desktop styling. -->
+        <!-- The directory has a complete first-paint layout before the effects load. -->
         <style>
             html { color-scheme: dark; background: #000; }
             body { margin: 0; color: #f5efe2; background: #000; font: 1rem/1.5 'DM Sans', system-ui, sans-serif; }
             [hidden] { display: none !important; }
+            .loading-effects .home { visibility: hidden; }
             .link-info { display: none; }
             .home { box-sizing: border-box; min-height: 100vh; padding: 2rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
             .wordmark { margin: 0; max-width: 100%; font: 800 clamp(2rem, 10vw, 7.5rem)/1.1 'Cinzel', Georgia, serif; letter-spacing: .12em; text-align: center; overflow-wrap: anywhere; color: #f5efe2; }
@@ -34,15 +35,18 @@
             .site-legal { text-align: center; }
             .site-legal a { color: inherit; }
             .directory-subtitle { text-align: center; }
-            .media-entry { margin: .5rem auto; padding: .45rem 1rem; border: 1px solid #d5b57f; border-radius: .25rem; background: #181818; color: #f5efe2; font: 1.2rem 'Satisfy', Georgia, serif; }
-            .media-entry .entry-overlay__click { display: none; }
             .christmas-greeting { margin: 0 0 .65rem; color: #ef9b99; font: clamp(.8rem, 2.7vw, 1.35rem)/1.5 'Cinzel', Georgia, serif; letter-spacing: .14em; text-align: center; }
             .christmas-greeting span:nth-child(2) { color: #99dab3; }
             .christmas-intro { max-width: 100%; }
             .shantry-arrival { display: none; }
         </style>
-        <link rel="stylesheet" href="/assets/css/home.css?v=8" media="print" onload="if (!navigator.maxTouchPoints &amp;&amp; matchMedia('(hover: hover) and (min-width: 48.01rem)').matches) this.media='screen'" id="desktop-style">
+        <link rel="stylesheet" href="/assets/css/home.css?v=9" media="print" onload="this.media='all'" id="directory-style">
 
+        <!-- Avoid flashing the links before entry. A slow load falls back to ordinary HTML. -->
+        <script>
+            document.documentElement.classList.add('loading-effects');
+            setTimeout(() => document.documentElement.classList.remove('loading-effects'), 700);
+        </script>
         <!-- Scripts -->
         <script src="/assets/scripts/linkArrival.js" defer></script>
         <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js" async></script>
@@ -52,9 +56,7 @@
     <body>
         <div class="site-background" aria-hidden="true" hidden>
             <audio id="audio" src="/assets/audio/audiom.mp3" loop preload="none"></audio>
-            <template class="background-visuals">
-                <video id="video" src="/scheleton.mp4" loop muted playsinline preload="none"></video>
-            </template>
+            <video id="video" src="/scheleton.mp4" loop muted playsinline preload="none"></video>
         </div>
 
         <main class="home">
@@ -96,6 +98,6 @@
         <div class="lightning" aria-hidden="true" hidden><canvas></canvas></div>
         <audio id="thunder" src="/assets/audio/thunder.mp3" preload="none"></audio>
 
-        <script type="module" src="/assets/scripts/directoryPage.js?v=6"></script>
+        <script type="module" src="/assets/scripts/directoryPage.js?v=7"></script>
     </body>
 </html>
